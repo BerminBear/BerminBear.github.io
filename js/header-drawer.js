@@ -158,7 +158,7 @@ export function initHeaderDrawer({
                                     border-radius: 6px;
                                     background: ${isCurrent ? "#242424" : "#141414"};
                                     color: ${isCurrent ? "var(--color-accent-hover)" : "var(--color-text)"};
-border: 1px solid ${isCurrent ? "var(--color-accent-border-hover)" : "var(--color-border)"};
+                                    border: 1px solid ${isCurrent ? "var(--color-accent-border-hover)" : "var(--color-border)"};
                                     font-family: var(--font-mono);
                                     font-size: 12px;
                                     font-weight: 700;
@@ -280,11 +280,20 @@ border: 1px solid ${isCurrent ? "var(--color-accent-border-hover)" : "var(--colo
     const isDesktopBar = () => window.innerWidth >= 1024;
 
     const hasOpenModal = () => {
-        const projectModal = document.getElementById("project-detail-modal");
-        const aboutModal = document.getElementById("about-detail-modal");
-        const projectOpen = projectModal && !projectModal.classList.contains("hidden");
-        const aboutOpen = aboutModal && !aboutModal.classList.contains("hidden");
-        return Boolean(projectOpen || aboutOpen);
+        const standardModals = [
+            "project-detail-modal",
+            "about-detail-modal",
+            "stack-wiki-modal"
+        ];
+        const standardOpen = standardModals.some((id) => {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains("hidden");
+        });
+
+        const lightbox = document.getElementById("showreel-lightbox");
+        const lightboxOpen = lightbox && lightbox.classList.contains("is-open");
+
+        return Boolean(standardOpen || lightboxOpen);
     };
 
     const applyMenuState = (expanded, { persist = true, instant = false } = {}) => {
@@ -342,10 +351,9 @@ border: 1px solid ${isCurrent ? "var(--color-accent-border-hover)" : "var(--colo
     });
 
     document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-            if (hasOpenModal()) return;
-            applyMenuState(!isMenuExpanded);
-        }
+        if (e.key !== "Escape") return;
+        if (hasOpenModal()) return;
+        applyMenuState(!isMenuExpanded);
     });
 
     window.addEventListener("resize", () => {
