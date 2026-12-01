@@ -37,7 +37,8 @@ const TRACK_LISTS = {
             { label: "Fire Emblem Inspired", src: "sounds/tracks/track-01.mp3" },
             { label: "Tentacle Tango Boss 3", src: "sounds/tracks/track-02.mp3" },
             { label: "Tentacle Tango Menu Music", src: "sounds/tracks/track-03.mp3" },
-            { label: "Tentacle Tango Map Overview", src: "sounds/tracks/track-04.mp3" }
+            { label: "Tentacle Tango Map Overview", src: "sounds/tracks/track-04.mp3" },
+            { label: "Fire - Illium", src: "sounds/tracks/track-05.mp3" }
         ]
     },
     dialogue: {
