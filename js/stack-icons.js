@@ -10,7 +10,7 @@ export const STACK_WIKI_DATA = {
     "reaper": {
         title: "Reaper",
         subtitle: "Primary Workstation",
-        summary: "Reaper is my primary workstation for sound design, dialogue, and tool building.",
+        summary: "Reaper is my DAW of choice for all audio work. Creating scripts and workflows in Reaper speeds up alot of repetitive tasks, naming, editing, and daily exports.",
         sections: [
             {
                 heading: "Reaper Scripts & Workflows",
@@ -58,7 +58,7 @@ export const STACK_WIKI_DATA = {
     "unreal": {
         title: "Unreal Engine",
         subtitle: "Baldur's Gate 1 Recreation & Skeletons",
-        summary: "Projects and systems built in Unreal, centered around the Baldur's Gate 1 recreation and Skeletons.",
+        summary: "Projects and systems built in Unreal, often centered around more immersive and reactive auditory systems.",
         sections: [
             {
                 heading: "Baldur's Gate 1 Recreation",
@@ -79,7 +79,7 @@ export const STACK_WIKI_DATA = {
     "unity": {
         title: "Unity",
         subtitle: "CrocoDine, Hobby Projects, Scripts & Tools",
-        summary: "Developed CrocoDine, several hobby projects, and custom scripts and tools in Unity.",
+        summary: "Unity is my engine of choice for hobby projects and rapid prototypes.",
         sections: [
             {
                 heading: "CrocoDine & Hobby Projects",
@@ -100,7 +100,7 @@ export const STACK_WIKI_DATA = {
     "cpp": {
         title: "C++ · Java · C · SQL",
         subtitle: "Education, Languages & BG1 SQL/Unreal Systems",
-        summary: "Background from coursework in C++, Java, C, and SQL — applied in areas such as the SQL and Unreal systems for the BG1 project.",
+        summary: "I have a bachelor's degree in Computer Science towards Video Game Development and have worked with C++, Java, C, and SQL through coursework and projects. I use it for plugin creation and WAAPI scripting in Wwise, as well as for DSP systems and data handling in Unreal.",
         sections: [
             {
                 heading: "Education: C++, Java, C & SQL",
@@ -118,10 +118,10 @@ export const STACK_WIKI_DATA = {
             }
         ]
     },
-    "lua-jsfx": {
-        title: "Lua & JSFX",
+    "lua": {
+        title: "Lua",
         subtitle: "Reaper Scripts, BG1/BG2 Mods & Battle Tracks",
-        summary: "Reaper scripts as well as mods for Baldur's Gate 1 and 2 — new characters, spells, and looping battle tracks.",
+        summary: "Lua was the first programming language I learned as I wanted to learn how to make mods for Baldur's Gate. Nowadays I use it mainly for Reaper scripts.",
         sections: [
             {
                 heading: "Reaper Scripts I Enjoy Building",
@@ -168,7 +168,7 @@ export const STACK_ICONS = [
     { id: "unreal", name: "Unreal Engine", svg: UNREAL_SVG },
     { id: "unity", name: "Unity", svg: UNITY_SVG },
     { id: "cpp", name: "C++ · Java · C · SQL", svg: CPP_SVG },
-    { id: "lua-jsfx", name: "Lua & JSFX", svg: LUA_SVG },
+    { id: "lua", name: "Lua", svg: LUA_SVG },
     { id: "github", name: "GitHub", svg: GITHUB_SVG }
 ];
 
