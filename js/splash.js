@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     // TOGGLE: Sätt till true för att hoppa över index och gå direkt till home.html
-    const skipSplashTemporarily = false;
+    const skipSplashTemporarily = true;
 
     if (skipSplashTemporarily) {
         window.location.replace("home.html");

@@ -48,15 +48,39 @@ const TRACK_LISTS = {
             { label: "VO Cleanup & Bus Routing", src: "sounds/dialogue/vo-routing.mp3" },
             { label: "Dynamic / Contextual Dialogue", src: "sounds/dialogue/contextual-vo.mp3" }
         ]
-    },
-    sound: {
-        headerLeft: "Sound Design",
-        headerRight: "Game & Film",
-        items: [
-            { label: "Combat & Creature Layering", src: "sounds/sfx/combat-creature.mp3" },
-            { label: "World / Foley Transitions", src: "sounds/sfx/world-foley.mp3" }
-        ]
     }
+};
+
+const SOUND_DESIGN_VIDEOS = {
+    headerLeft: "Sound Design",
+    headerRight: "Click row to expand video",
+    items: [
+        {
+            label: "Finisher SFX",
+            summary: "Ändra kort beskrivning 1 här",
+            youtubeId: "ou_UpaNIVdI"
+        },
+        {
+            label: "Arcane Hexcore",
+            summary: "Ändra kort beskrivning 2 här",
+            youtubeId: "q3mgfTDGYg0"
+        },
+        {
+            label: "Spell Sound Design",
+            summary: "Ändra kort beskrivning 3 här",
+            youtubeId: "2kmvVuC2qaM"
+        },
+        {
+            label: "Gun Sound Design",
+            summary: "Ändra kort beskrivning 4 här",
+            youtubeId: "q375NrigC98"
+        },
+        {
+            label: "Anime Sound Design",
+            summary: "Ändra kort beskrivning 5 här",
+            youtubeId: "A5E7qOzF9Ds"
+        }
+    ]
 };
 
 function formatTime(sec) {
@@ -131,6 +155,56 @@ function renderAudioPanel(mode, { headerLeft, headerRight, items }) {
                         </div>
                     </div>
                 `).join("")}
+            </div>
+        </div>
+    `;
+}
+
+function renderSoundPanel({ headerLeft, headerRight, items }) {
+    return `
+        <div data-panel="sound" class="audio-panel w-full h-full min-h-0 overflow-y-auto flex-col justify-start gap-1 pr-1 animate-fade-up" style="animation-duration: 0.65s;">
+            <div class="flex items-center justify-between text-xs font-medium text-[var(--color-muted)] pb-2.5 mb-1 border-b border-[var(--color-accent-border)] shrink-0" style="${UI_FONT}">
+                <span>${headerLeft}</span>
+                <span>${headerRight}</span>
+            </div>
+            <div class="flex flex-col divide-y divide-[var(--color-accent-border)]">
+                ${items.map(({ label, summary, youtubeId }) => {
+                    const thumbUrl = `https://img.youtube.com/vi/${encodeURIComponent(youtubeId)}/hqdefault.jpg`;
+                    return `
+                        <div
+                            data-sound-row
+                            data-youtube-id="${youtubeId}"
+                            data-track-label="${label}"
+                            class="sound-video-row py-3 px-2.5 cursor-pointer select-none"
+                        >
+                            <div
+                                class="sound-row-bg"
+                                style="background-image: linear-gradient(to right, rgba(8, 8, 8, 0.94) 18%, rgba(8, 8, 8, 0.58) 65%, rgba(8, 8, 8, 0.25) 100%), url('${thumbUrl}');"
+                                aria-hidden="true"
+                            ></div>
+
+                            <div class="sound-row-content flex items-center justify-between gap-3">
+                                <div class="min-w-0 flex-1">
+                                    <div class="sound-row-title text-sm sm:text-base font-semibold leading-snug text-[var(--color-text)] truncate" style="${UI_FONT}">
+                                        ${label}
+                                    </div>
+                                    <div class="text-xs text-[var(--color-muted)] truncate mt-0.5" style="${UI_FONT}">
+                                        ${summary}
+                                    </div>
+                                </div>
+                                <span class="sound-expand-badge label-mono text-[10px] uppercase tracking-widest text-[var(--color-accent-hover)] shrink-0">
+                                    [ Watch + ]
+                                </span>
+                            </div>
+
+                            <div class="sound-video-collapse" data-video-collapse>
+                                <div>
+                                    <div class="sound-video-frame aspect-video w-full rounded-lg overflow-hidden border border-[var(--color-accent-border)] bg-black mt-3"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("")}
             </div>
         </div>
     `;
@@ -227,7 +301,7 @@ export function initShowcaseStage() {
         </div>
         ${renderAudioPanel("music", TRACK_LISTS.music)}
         ${renderAudioPanel("dialogue", TRACK_LISTS.dialogue)}
-        ${renderAudioPanel("sound", TRACK_LISTS.sound)}
+        ${renderSoundPanel(SOUND_DESIGN_VIDEOS)}
         ${renderToolsPanel()}
     `;
 
@@ -235,6 +309,56 @@ export function initShowcaseStage() {
     const allRows = Array.from(stage.querySelectorAll("[data-audio-row]"));
     const allAudios = Array.from(stage.querySelectorAll("audio"));
     const allVideos = Array.from(stage.querySelectorAll("video"));
+    const soundRows = Array.from(stage.querySelectorAll("[data-sound-row]"));
+
+    function closeSoundRow(row, clearFrame = true) {
+        row.classList.remove("is-expanded");
+        const badge = row.querySelector(".sound-expand-badge");
+        if (badge) badge.textContent = "[ Watch + ]";
+        if (clearFrame) {
+            const frame = row.querySelector(".sound-video-frame");
+            if (frame) frame.innerHTML = "";
+        }
+    }
+
+    function toggleSoundRow(row) {
+        const willExpand = !row.classList.contains("is-expanded");
+        soundRows.forEach((other) => {
+            if (other !== row) closeSoundRow(other, true);
+        });
+
+        if (!willExpand) {
+            closeSoundRow(row, true);
+            return;
+        }
+
+        allAudios.forEach((a) => a.pause());
+        allVideos.forEach((v) => v.pause());
+        syncAllUI();
+
+        const ytId = row.dataset.youtubeId;
+        const label = row.dataset.trackLabel || "YouTube video";
+        const frame = row.querySelector(".sound-video-frame");
+        if (frame && ytId) {
+            frame.innerHTML = `
+                <iframe
+                    src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0"
+                    title="${label}"
+                    class="w-full h-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                ></iframe>
+            `;
+        }
+
+        row.classList.add("is-expanded");
+        const badge = row.querySelector(".sound-expand-badge");
+        if (badge) badge.textContent = "[ Close − ]";
+    }
+
+    soundRows.forEach((row) => {
+        row.addEventListener("click", () => toggleSoundRow(row));
+    });
 
     function drawRowWaveform(row, audioEl) {
         const waveCanvas = row.querySelector("[data-row-wave]");
@@ -546,6 +670,9 @@ export function initShowcaseStage() {
         const targetMode = Array.from(panels).some((p) => p.dataset.panel === mode) ? mode : "showreel";
         if (targetMode !== "showreel") {
             allVideos.forEach((vid) => vid.pause());
+        }
+        if (targetMode !== "sound") {
+            soundRows.forEach((row) => closeSoundRow(row, true));
         }
         panels.forEach((panel) => {
             panel.classList.toggle("is-visible", panel.dataset.panel === targetMode);

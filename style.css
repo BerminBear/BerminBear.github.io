@@ -860,6 +860,66 @@ section {
     backdrop-filter: blur(var(--module-blur));
 }
 
+.sound-video-row {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.sound-row-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sound-video-row:hover .sound-row-bg,
+.sound-video-row.is-expanded .sound-row-bg {
+    opacity: 0.4;
+}
+
+.sound-row-content,
+.sound-video-collapse {
+    position: relative;
+    z-index: 1;
+}
+
+.sound-video-row:hover,
+.sound-video-row.is-expanded {
+    border-color: rgba(var(--highlight-rgb), 0.45);
+    background-color: rgba(var(--highlight-rgb), 0.05);
+    box-shadow:
+        0 0 18px rgba(var(--highlight-rgb), 0.16),
+        inset 0 0 14px rgba(var(--highlight-rgb), 0.06);
+}
+
+.sound-video-row:hover .sound-row-title,
+.sound-video-row.is-expanded .sound-row-title {
+    color: var(--color-accent-hover) !important;
+    text-shadow: 0 0 12px var(--color-glow-soft);
+}
+
+.sound-video-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.sound-video-row.is-expanded .sound-video-collapse {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.sound-video-collapse > div {
+    overflow: hidden;
+}
 /* ==========================================================================
    11. HIDE UI & PARTICLE TOGGLE
    ========================================================================== */

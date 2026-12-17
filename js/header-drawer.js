@@ -6,8 +6,8 @@ export function initHeaderDrawer({
     links = [
         { label: "Home", href: "home.html" },
         { label: "Projects", href: "projects.html" },
-        { label: "Gallery", href: "gallery.html" },
-        { label: "Blog", href: "blog.html" }
+        //{ label: "Gallery", href: "gallery.html" },
+        //{ label: "Blog", href: "blog.html" }
     ]
 } = {}) {
     const host = document.getElementById("site-header");
