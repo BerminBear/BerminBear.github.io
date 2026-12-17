@@ -57,27 +57,27 @@ const SOUND_DESIGN_VIDEOS = {
     items: [
         {
             label: "Finisher SFX",
-            summary: "Ändra kort beskrivning 1 här",
+            summary: "A short combo finisher sound effect for a fighting game",
             youtubeId: "ou_UpaNIVdI"
         },
         {
             label: "Arcane Hexcore",
-            summary: "Ändra kort beskrivning 2 här",
+            summary: "An alternative lootbox sound design inspired by League of Legends: Arcane",
             youtubeId: "q3mgfTDGYg0"
         },
         {
             label: "Spell Sound Design",
-            summary: "Ändra kort beskrivning 3 här",
+            summary: "Magical spell sound designs for a fantasy game",
             youtubeId: "2kmvVuC2qaM"
         },
         {
             label: "Gun Sound Design",
-            summary: "Ändra kort beskrivning 4 här",
+            summary: "A short showcase of gun sound design through different methods",
             youtubeId: "q375NrigC98"
         },
         {
             label: "Anime Sound Design",
-            summary: "Ändra kort beskrivning 5 här",
+            summary: "Anime-inspired sound design for a short action sequence",
             youtubeId: "A5E7qOzF9Ds"
         }
     ]
