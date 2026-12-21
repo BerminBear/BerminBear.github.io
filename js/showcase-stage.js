@@ -162,12 +162,12 @@ function renderAudioPanel(mode, { headerLeft, headerRight, items }) {
 
 function renderSoundPanel({ headerLeft, headerRight, items }) {
     return `
-        <div data-panel="sound" class="audio-panel w-full h-full min-h-0 overflow-y-auto flex-col justify-start gap-1 pr-1 animate-fade-up" style="animation-duration: 0.65s;">
+        <div data-panel="sound" class="audio-panel w-full h-full min-h-0 overflow-y-auto flex-col justify-start gap-1.5 pr-1 animate-fade-up" style="animation-duration: 0.65s;">
             <div class="flex items-center justify-between text-xs font-medium text-[var(--color-muted)] pb-2.5 mb-1 border-b border-[var(--color-accent-border)] shrink-0" style="${UI_FONT}">
                 <span>${headerLeft}</span>
                 <span>${headerRight}</span>
             </div>
-            <div class="flex flex-col divide-y divide-[var(--color-accent-border)]">
+            <div class="flex flex-col divide-y divide-[var(--color-border)]">
                 ${items.map(({ label, summary, youtubeId }) => {
                     const thumbUrl = `https://img.youtube.com/vi/${encodeURIComponent(youtubeId)}/hqdefault.jpg`;
                     return `
@@ -179,7 +179,7 @@ function renderSoundPanel({ headerLeft, headerRight, items }) {
                         >
                             <div
                                 class="sound-row-bg"
-                                style="background-image: linear-gradient(to right, rgba(8, 8, 8, 0.94) 18%, rgba(8, 8, 8, 0.58) 65%, rgba(8, 8, 8, 0.25) 100%), url('${thumbUrl}');"
+                                style="background-image: linear-gradient(to right, rgba(8, 8, 8, 0.72) 18%, rgba(8, 8, 8, 0.28) 65%, rgba(8, 8, 8, 0.05) 100%), url('${thumbUrl}');"
                                 aria-hidden="true"
                             ></div>
 

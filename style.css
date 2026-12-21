@@ -864,7 +864,7 @@ section {
     position: relative;
     overflow: hidden;
     border-radius: 6px;
-    border: 1px solid transparent;
+    border: 1px solid rgba(var(--highlight-rgb), 0.24);
     transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease;
 }
 
@@ -873,7 +873,7 @@ section {
     inset: 0;
     background-size: cover;
     background-position: center;
-    opacity: 0.22;
+    opacity: 0.42;
     pointer-events: none;
     z-index: 0;
     transition: opacity 0.3s ease;
@@ -881,7 +881,7 @@ section {
 
 .sound-video-row:hover .sound-row-bg,
 .sound-video-row.is-expanded .sound-row-bg {
-    opacity: 0.4;
+    opacity: 0.68;
 }
 
 .sound-row-content,
@@ -892,11 +892,11 @@ section {
 
 .sound-video-row:hover,
 .sound-video-row.is-expanded {
-    border-color: rgba(var(--highlight-rgb), 0.45);
-    background-color: rgba(var(--highlight-rgb), 0.05);
+    border-color: rgba(var(--highlight-rgb), 0.72);
+    background-color: rgba(var(--highlight-rgb), 0.06);
     box-shadow:
-        0 0 18px rgba(var(--highlight-rgb), 0.16),
-        inset 0 0 14px rgba(var(--highlight-rgb), 0.06);
+        0 0 22px rgba(var(--highlight-rgb), 0.24),
+        inset 0 0 16px rgba(var(--highlight-rgb), 0.09);
 }
 
 .sound-video-row:hover .sound-row-title,
